@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Create a Joke Post</h2>
+
+<form class="post-form" method="post" action="/post">
+<textarea name="setup" placeholder="Joke setup" required></textarea>
+<textarea name="punchline" placeholder="Punchline" required></textarea>
+<button>Post 🚀</button>
+</form>
+
+{% endblock %}

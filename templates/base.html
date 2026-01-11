@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JokeGram</title>
+  <link rel="stylesheet" href="/static/style.css" id="theme">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">😂 JokeGram</div>
+  <div class="nav-btns">
+    <a href="/feed">Home</a>
+    <a href="/new">➕ New Post</a>
+    <a href="/auto-text">📝 Auto Joke</a>
+    <a href="/auto-meme">🖼️ Auto Meme</a>
+    <a href="/history">📅 History</a>
+    <button type="button" onclick="toggleTheme()">🌙</button>
+  </div>
+</div>
+
+<script>
+function toggleTheme() {
+  var t = document.getElementById("theme");
+  if (t.href.indexOf("dark.css") === -1) {
+    t.href = "/static/dark.css";
+  } else {
+    t.href = "/static/style.css";
+  }
+}
+</script>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

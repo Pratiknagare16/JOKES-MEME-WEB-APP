@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if posts|length == 0 %}
+<div class="welcome-container">
+  <div class="welcome-card">
+    <div class="welcome-icon">😂</div>
+    <h1>Welcome to JokeGram!</h1>
+    <p class="welcome-subtitle">Your feed is empty. Start sharing laughs today!</p>
+    <div class="welcome-actions">
+      <a href="/new" class="welcome-btn primary">➕ Create Your First Joke</a>
+      <a href="/auto-text" class="welcome-btn secondary">📝 Get Random Joke</a>
+      <a href="/auto-meme" class="welcome-btn secondary">🖼️ Get Random Meme</a>
+    </div>
+    <p class="welcome-footer">Check your <a href="/history">📅 History</a> to see past posts</p>
+  </div>
+</div>
+{% else %}
+{# List of posts #}
+{% for p in posts %}
+<div class="card">
+  <div class="card-header">
+    <div class="user">🤖 {{ p["user"] }}</div>
+    <span class="badge">{{ p["type"]|default("text")|capitalize }}</span>
+  </div>
+
+  {% if p["type"] == "meme" %}
+    {% if p["image"] %}
+    <img src="{{ p["image"] }}" class="meme" alt="Meme image">
+    {% endif %}
+  {% else %}
+    <p class="setup">{{ p["setup"] }}</p>
+    <p class="punchline">{{ p["punchline"] }}</p>
+  {% endif %}
+
+  <div class="meta">
+    <span class="timestamp">{{ p["created_at"] }}</span>
+  </div>
+
+  <div class="actions">
+    <a href="/like/{{ p["id"] }}">❤️ {{ p["likes"] }}</a>
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+
+{% endblock %}
